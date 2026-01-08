@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Stand Strong</title>
+    <link rel="stylesheet" href="modal.css" />
+    <style>
+      body {
+        width: 300px;
+        padding: 1rem;
+        background: #020617;
+      }
+
+      .card {
+        background: #020617;
+        border: 1px solid #1e293b;
+        border-radius: 12px;
+        padding: 1rem;
+        margin-bottom: 1rem;
+      }
+
+      .streak {
+        font-size: 2rem;
+        font-weight: bold;
+        margin: 0.5rem 0;
+      }
+
+      .progress {
+        background: #1e293b;
+        border-radius: 6px;
+        height: 8px;
+        overflow: hidden;
+        margin-top: 0.5rem;
+      }
+
+      .bar {
+        height: 100%;
+        background: #eab308;
+        width: 0%;
+      }
+
+      .verse {
+        font-size: 0.85rem;
+        opacity: 0.85;
+        margin-top: 0.75rem;
+      }
+
+      .label {
+        font-size: 0.8rem;
+        opacity: 0.7;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <h2>Stand Strong</h2>
+
+    <div class="card">
+      <div class="label">Current Streak</div>
+      <div class="streak" id="days">0 days</div>
+    </div>
+
+    <div class="card">
+      <div class="label">Next Goal</div>
+      <div id="goal">—</div>
+
+      <div class="progress">
+        <div class="bar" id="bar"></div>
+      </div>
+    </div>
+
+    <div class="card verse" id="verse"></div>
+
+    <script src="../data/milestones.js"></script>
+    <script src="../data/verses.js"></script>
+    <script src="../utils/storage.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>

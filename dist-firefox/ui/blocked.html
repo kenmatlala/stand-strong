@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Stay Strong</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&family=Lato:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Lato", sans-serif;
+        background: linear-gradient(135deg, #f5f5f5 0%, #e8e8e8 100%);
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 2rem;
+        text-align: center;
+      }
+
+      .logo {
+        width: 180px;
+        height: 180px;
+        margin-bottom: 2rem;
+        animation: fadeIn 0.6s ease-in;
+      }
+
+      h1 {
+        font-family: "Caveat", cursive;
+        font-size: 4rem;
+        font-weight: 400;
+        color: #2c2c2c;
+        margin-bottom: 1.5rem;
+        line-height: 1.2;
+        animation: fadeIn 0.8s ease-in;
+      }
+
+      .verse-container {
+        max-width: 800px;
+        margin: 2rem auto;
+        animation: fadeIn 1s ease-in;
+      }
+
+      .verse-text {
+        font-size: 1.1rem;
+        color: #4a4a4a;
+        line-height: 1.8;
+        font-style: italic;
+        margin-bottom: 0.5rem;
+      }
+
+      .verse-ref {
+        font-size: 0.95rem;
+        color: #666;
+        font-weight: 600;
+      }
+
+      .section-title {
+        font-family: "Caveat", cursive;
+        font-size: 2.5rem;
+        color: #2c2c2c;
+        margin: 3rem 0 1rem;
+        animation: fadeIn 1.2s ease-in;
+      }
+
+      .prayer-text {
+        font-size: 1rem;
+        color: #4a4a4a;
+        line-height: 1.8;
+        max-width: 700px;
+        margin: 0 auto 2rem;
+        animation: fadeIn 1.4s ease-in;
+      }
+
+      .cross {
+        width: 60px;
+        height: auto;
+        margin: 2rem auto 0;
+        opacity: 0.9;
+        animation: fadeIn 1.6s ease-in;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* Tablet and smaller */
+      @media (max-width: 768px) {
+        body {
+          padding: 1.5rem;
+        }
+
+        h1 {
+          font-size: 3rem;
+        }
+
+        .section-title {
+          font-size: 2rem;
+        }
+
+        .verse-text {
+          font-size: 1rem;
+        }
+
+        .logo {
+          width: 140px;
+          height: 140px;
+        }
+
+        .cross {
+          width: 50px;
+        }
+      }
+
+      /* Mobile phones */
+      @media (max-width: 480px) {
+        body {
+          padding: 1rem;
+        }
+
+        h1 {
+          font-size: 2.2rem;
+          margin-bottom: 1rem;
+        }
+
+        .section-title {
+          font-size: 1.8rem;
+          margin: 2rem 0 1rem;
+        }
+
+        .verse-text {
+          font-size: 0.95rem;
+        }
+
+        .verse-ref {
+          font-size: 0.85rem;
+        }
+
+        .prayer-text {
+          font-size: 0.95rem;
+        }
+
+        .logo {
+          width: 120px;
+          height: 120px;
+          margin-bottom: 1.5rem;
+        }
+
+        .cross {
+          width: 45px;
+          margin-top: 1.5rem;
+        }
+      }
+
+      /* Very small phones */
+      @media (max-width: 360px) {
+        h1 {
+          font-size: 1.8rem;
+        }
+
+        .logo {
+          width: 100px;
+          height: 100px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Logo -->
+    <img src="../assets/logo.png" alt="KANA Logo" class="logo" id="logo" />
+
+    <h1>You Are Stronger Than This</h1>
+
+    <div class="verse-container">
+      <p class="verse-text" id="verse-text"></p>
+      <p class="verse-ref" id="verse-ref"></p>
+    </div>
+
+    <h2 class="section-title">Prayer</h2>
+    <p class="prayer-text" id="prayer"></p>
+
+    <!-- Cross icon -->
+    <img src="../assets/cross.png" alt="Cross" class="cross" id="cross" />
+
+    <!-- Load data scripts first -->
+    <script src="../data/verses.js"></script>
+    <script src="../data/prayers.js"></script>
+    <!-- Then load the page logic -->
+    <script src="blocked.js"></script>
+  </body>
+</html>

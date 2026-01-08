@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <link rel="stylesheet" href="modal.css" />
+    <meta charset="UTF-8" />
+    <title>Stand Strong – Settings</title>
+  </head>
+  <body>
+    <h2>Stand Strong Settings</h2>
+
+    <input type="password" id="pwd" placeholder="Set / Enter Password" />
+    <button id="save">Save</button>
+
+    <script src="../utils/crypto.js"></script>
+    <script src="../utils/storage.js"></script>
+    <script>
+      document.getElementById("save").onclick = async () => {
+        const hash = await hashPassword(pwd.value);
+        Storage.set("passwordHash", hash);
+        alert("Password saved");
+      };
+    </script>
+  </body>
+</html>

@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Stand Strong - Search Warning</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        padding: 0;
+        height: 100vh;
+        overflow: hidden;
+        font-family: system-ui, -apple-system, sans-serif;
+        background: rgba(15, 23, 42, 0.98);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+      .container {
+        background: #020617;
+        padding: 2.5rem;
+        border-radius: 16px;
+        max-width: 500px;
+        text-align: center;
+        color: #e5e7eb;
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+      }
+      .icon {
+        width: 80px;
+        height: 80px;
+        background: #dc2626;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 1.5rem;
+        font-size: 3rem;
+      }
+      h2 {
+        color: #eab308;
+        margin-bottom: 1rem;
+        font-size: 1.75rem;
+        font-weight: 600;
+        line-height: 1.3;
+      }
+      .message {
+        margin: 1.5rem 0;
+        font-size: 1.1rem;
+        line-height: 1.6;
+        color: #cbd5e1;
+      }
+      .message strong {
+        color: #eab308;
+      }
+      .verse {
+        font-size: 0.9rem;
+        color: #94a3b8;
+        font-style: italic;
+        margin-bottom: 1.5rem;
+      }
+      .buttons {
+        display: flex;
+        gap: 1rem;
+        justify-content: center;
+        margin-top: 2rem;
+      }
+      button {
+        padding: 0.875rem 2rem;
+        border-radius: 10px;
+        border: none;
+        font-weight: 600;
+        cursor: pointer;
+        font-size: 1.05rem;
+        transition: all 0.2s;
+      }
+      .go-back {
+        background: #22c55e;
+        color: white;
+      }
+      .go-back:hover {
+        background: #16a34a;
+      }
+      .continue {
+        background: #64748b;
+        color: white;
+      }
+      .continue:hover {
+        background: #475569;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="icon">⚠️</div>
+      <h2>Hold On</h2>
+      <p class="message">
+        You're searching for explicit content in images.
+        <br /><br />
+        <strong>Do you want to continue?</strong>
+      </p>
+      <p class="verse">"Flee from sexual immorality" — 1 Corinthians 6:18</p>
+      <div class="buttons">
+        <button class="go-back" id="go-back">Go Back</button>
+        <button class="continue" id="continue">Continue Anyway</button>
+      </div>
+    </div>
+
+    <script>
+      // Get the original URL from the query parameters
+      const urlParams = new URLSearchParams(window.location.search);
+      const originalUrl = urlParams.get("url");
+      const searchQuery = urlParams.get("query");
+
+      document.getElementById("go-back").addEventListener("click", () => {
+        console.log("Stand Strong: User chose to go back from explicit search");
+
+        // Log the victory
+        chrome.storage.local.get(["streak"], (data) => {
+          const streak = data.streak || {
+            days: 0,
+            milestoneIndex: 0,
+            lastIncrementDate: null,
+          };
+          const today = new Date().toISOString().slice(0, 10);
+
+          // Increment streak if we haven't already today
+          if (streak.lastIncrementDate !== today) {
+            streak.days += 1;
+            streak.lastIncrementDate = today;
+            chrome.storage.local.set({ streak });
+          }
+        });
+
+        // Go back to Google home or previous page
+        if (document.referrer && document.referrer.includes("google")) {
+          window.location.href = "https://www.google.com";
+        } else {
+          window.history.back();
+        }
+      });
+
+      document.getElementById("continue").addEventListener("click", () => {
+        console.log(
+          "Stand Strong: User chose to continue with explicit search"
+        );
+
+        // Mark that user allowed explicit search for this session
+        sessionStorage.setItem("stand-strong-explicit-search-allowed", "true");
+
+        // Go back to the original URL
+        if (originalUrl) {
+          window.location.href = originalUrl;
+        } else {
+          window.history.back();
+        }
+      });
+    </script>
+  </body>
+</html>

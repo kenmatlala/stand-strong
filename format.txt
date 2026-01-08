@@ -1,0 +1,44 @@
+stand-strong/
+│
+├── manifest.json
+├── background.js
+│
+│
+├── content
+│    ├── content_script.js
+│
+├── ui/
+│   ├── modal.css
+│   ├── confirm.html
+│   ├── blocked.html
+│   ├── celebrate.html
+│   └── settings.html
+│
+├── data/
+│   ├── keywords.js
+│   ├── verses.js
+│   ├── prayers.js
+│   └── milestones.js
+│
+└── utils/
+    ├── storage.js
+    └── crypto.js
+
+
+What Makes KANA Stand Strong Different:
+✅ Completely FREE - Most competitors charge $5-15/month
+✅ Simple & lightweight - Just a browser extension, not system-level software
+✅ Privacy-first - No external reporting or data collection
+✅ Firefox-focused - Many competitors are Chrome-only
+✅ No accountability partners required - Personal journey, not surveillance
+✅ Gentle intervention - Asks before blocking, not forcing
+✅ Biblical encouragement - Not just blocking, but spiritual growth
+Your unique value: Stand Strong is like a personal companion rather than a watchdog. It empowers rather than polices, encourages rather than shames, and costs nothing.
+Most competitors either:
+
+Cost money ($5-15/month)
+Require accountability partners (which some find embarrassing)
+Use system-level control (harder to install/remove)
+Focus on surveillance and reporting
+
+Stand Strong fills a gap for people who want help without feeling monitored or paying subscription fees! 🙏
